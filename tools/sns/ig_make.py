@@ -85,7 +85,7 @@ def slides(g):
 
 def main():
     out = pathlib.Path(sys.argv[1]); only = set(sys.argv[2:])
-    D = load('w5_6') + load('w7_9')
+    D = load('w4_1205') + load('w5_6') + load('w7_9')
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350})
         for d in D:

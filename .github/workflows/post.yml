@@ -40,4 +40,4 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add posts
           git diff --cached --quiet || (git commit -m "posted $(TZ=Asia/Tokyo date +%F)" && git push)
-# last-kick: 2026-12-10T10:05:38Z
+# last-kick: 2026-12-11T10:05:46Z

@@ -21,15 +21,12 @@ for(let i=0;i<q.length&&log.length<N;i++){if(done.includes(i))continue;
  const inp=dlg.querySelector('input[type=search]');inp.focus();const st=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;st.call(inp,tp);inp.dispatchEvent(new Event('input',{bubbles:true}));await sl(2000);
  const opt=[...document.querySelectorAll('[role=option]')].find(o=>vis(o)&&o.textContent.trim().startsWith(tp)&&!o.textContent.includes('メンバー'));
  if(!opt){log.push(i+' NGtopic');break;}rc(opt);await sl(800);
- const more=dlg.querySelector('[aria-label="もっと見る"]');rc(more.closest('[role=button]')||more);await sl(800);
- const mi1=[...document.querySelectorAll('[role=button],[role=menuitem],div,span')].filter(e=>vis(e)&&/^日時を指定/.test(e.textContent.trim())&&e.textContent.trim().length<10).pop();
- if(!mi1){log.push(i+' NGmenu');break;}rc(mi1.closest('[role=button],[role=menuitem]')||mi1);await sl(900);
+ const clk=dlg.querySelector('[aria-label="日時指定"]');if(!clk){log.push(i+' NGmenu');break;}rc(clk.closest('[role=button]')||clk);await sl(900);
  let cal=document.querySelector('[aria-label="翌月"]');while(cal&&!/完了/.test(cal.innerText||''))cal=cal.parentElement;
  if(!cal){log.push(i+' NGcal');break;}
- for(let k=0;k<3&&!cal.innerText.includes(y+'年'+m+'月');k++){rc(cal.querySelector('[aria-label="翌月"]'));await sl(600);}
- if(!cal.innerText.includes(y+'年'+m+'月')){log.push(i+' NGmonth');break;}
- const leaves=[...cal.querySelectorAll('span')].filter(e=>e.children.length===0&&e.textContent.trim()===String(d));
- const leaf=d<=15?leaves[0]:leaves[leaves.length-1];rc(leaf.closest('[role=gridcell]'));await sl(500);
+ for(let k=0;k<3&&cal.innerText.split('\n')[0].trim()!==y+'年'+m+'月';k++){rc(cal.querySelector('[aria-label="翌月"]'));await sl(600);}
+ if(cal.innerText.split('\n')[0].trim()!==y+'年'+m+'月'){log.push(i+' NGmonth');break;}
+ const gcell=[...cal.querySelectorAll('[role=gridcell]')].find(g=>g.textContent.startsWith(y+'年'+m+'月'+d+'日'));if(!gcell){log.push(i+' NGday');break;}rc(gcell.querySelector('span:not(:empty)')||gcell);await sl(500);
  const [hh,mm]=[...cal.querySelectorAll('input')];
  hh.focus();st.call(hh,String(h).padStart(2,'0'));hh.dispatchEvent(new Event('input',{bubbles:true}));
  mm.focus();st.call(mm,String(mi).padStart(2,'0'));mm.dispatchEvent(new Event('input',{bubbles:true}));mm.blur();await sl(400);
